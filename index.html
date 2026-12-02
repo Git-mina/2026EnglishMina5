@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY WINTER PLAN! Writing Lab</title>
+<style>
+:root{--bg:#f2f7fd;--card:#fff;--ink:#1f2a44;--mut:#6b7794;--line:#dbe6f3;--blue:#0ea5e9;--soft:#eaf6fe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1727;--card:#1a2540;--ink:#eef3ff;--mut:#a3b1d1;--line:#31416a;--soft:#1f2f55}}
+:root[data-theme="dark"]{--bg:#0f1727;--card:#1a2540;--ink:#eef3ff;--mut:#a3b1d1;--line:#31416a;--soft:#1f2f55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.25rem}h1 span{color:var(--blue)}
+.sub{font-size:.8rem;color:var(--mut)}
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mut);font:inherit;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--blue);color:#fff}
+.pri{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;border-radius:12px;padding:9px 14px;cursor:pointer}
+.pri:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+@media(min-width:900px){.wrap{grid-template-columns:1.15fr .85fr;align-items:start}.side{position:sticky;top:84px}}
+.hint{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
+.step{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+.step.open{border-color:var(--c)}
+.sh{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.num{width:42px;height:42px;border-radius:12px;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.sh small{color:var(--mut);font-weight:700}.sh b{font-size:1.02rem}
+.tag{font-size:.7rem;background:var(--soft);color:var(--mut);border-radius:6px;padding:1px 6px;margin-left:6px}
+.pat{color:var(--c);font-weight:700;font-size:.92rem}.val{color:var(--ink);text-decoration:underline}
+.sb{padding:0 16px 16px;border-top:1px solid var(--line)}
+.search{width:100%;margin:12px 0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-height:290px;overflow:auto;padding:2px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 6px;font:inherit;cursor:pointer;text-align:center}
+.opt .e{font-size:2rem;display:block}.opt b{font-size:.88rem;display:block}.opt i{font-style:normal;font-size:.75rem;color:var(--mut)}
+.opt.sel{border-color:var(--c);background:var(--soft)}
+.opt:hover{border-color:var(--c)}
+.cus{display:flex;gap:8px;margin-top:10px}.cus input{flex:1;border:2px dashed var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit}
+.cus button{border:0;background:var(--c);color:#fff;border-radius:12px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+.warn{color:#d9534f;font-size:.82rem;min-height:1.1em;margin:4px 0 0}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.foot span{color:var(--mut);font-size:.8rem}
+.nx{border:0;background:var(--soft);color:var(--blue);font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer}
+.pv{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.pvh{display:flex;justify-content:space-between;align-items:center}
+.pvh b{font-size:1.05rem}.pvh small{color:var(--mut)}
+.pill{background:var(--soft);border-radius:10px;padding:4px 10px;font-size:.8rem;font-weight:700;color:var(--blue)}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin:12px 0;overflow:hidden}.bar div{height:100%;background:var(--blue);width:0;transition:width .3s}
+.paper{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--soft)}
+.paper h2{margin:0 0 8px;font-size:1.3rem;color:var(--blue)}.paper small{font-size:.65rem;letter-spacing:1px;color:var(--mut);font-weight:700}
+.fx{padding:8px 4px;font-weight:700;cursor:pointer}
+.ln{display:flex;gap:10px;border:1.5px dashed var(--line);background:var(--card);border-radius:12px;padding:10px;margin-top:8px;cursor:pointer;align-items:flex-start}
+.ln i{font-style:normal;background:var(--soft);border-radius:6px;font-size:.75rem;font-weight:700;padding:1px 7px;color:var(--mut)}
+.ln.done{border-style:solid;border-color:var(--c)}
+.ln em{color:var(--c);font-style:normal;font-weight:800}.ln small{display:block;color:var(--c);font-size:.78rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.8rem;color:var(--mut)}
+.ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 9px;font:inherit;cursor:pointer}
+.ctl .go{background:var(--blue);color:#fff;border:0;border-radius:99px;padding:7px 14px;font-weight:700}
+.ctl .sp.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.row2{display:flex;gap:8px;margin-top:14px}.row2 .ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;font:inherit;cursor:pointer}.row2 .pri{flex:1}
+.srow{display:flex;gap:8px;align-items:center}.srow .search{margin:12px 0;flex:1;width:auto}.aib{border:0;background:var(--c);color:#fff;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}.aim{color:var(--mut);font-size:.82rem;min-height:1.1em;margin:0 0 8px}
+.bv{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg);display:none;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}.bv.on{display:block}
+.bvin{max-width:760px;margin:0 auto}.bvtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.g2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;cursor:pointer}
+.sheet{background:var(--card);border:4px solid #7dd3fc;border-radius:28px;padding:28px 24px}
+.chipb{display:block;width:fit-content;margin:0 auto;background:var(--soft);color:var(--blue);font-weight:800;font-size:.72rem;letter-spacing:1px;border-radius:999px;padding:5px 14px}
+.sheet h2{text-align:center;color:var(--blue);font-size:2.1rem;margin:8px 0 2px;letter-spacing:1px}.bsub{text-align:center;font-weight:700;margin:0 0 14px;border-bottom:2px dashed var(--line);padding-bottom:16px}
+.herob{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:22px;padding:16px;margin-bottom:14px}
+.av{width:96px;height:96px;border-radius:20px;background:var(--card);display:grid;place-items:center;font-size:3.2rem;flex:none;border:3px solid var(--line)}
+.tg{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;font-size:.75rem;font-weight:700;padding:2px 10px}
+.big{font-size:1.6rem;font-weight:900;text-transform:uppercase;line-height:1.15;margin:4px 0}.bk{color:var(--blue);font-weight:800}.bd{color:var(--mut);font-size:.8rem;margin:6px 0 0}
+.bn{width:100%;margin-top:6px;border:2px dashed var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font:inherit;font-size:.85rem}
+.bl{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.bl .no{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.bl .t{flex:1}.bl .en{font-size:1.15rem;font-weight:800}.bl .kk{color:var(--mut);font-size:.9rem}
+.bl .spk{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+.note{background:#fff7d6;color:#7a4b00;border:2px solid #f6df8a;border-radius:14px;padding:12px;text-align:center;font-weight:700;margin:16px 0}
+.bfoot{display:flex;justify-content:space-between;margin-top:14px}.bfoot button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer}
+@media print{header,.wrap,.mod,.noprint{display:none!important}body{background:#fff}.bv{position:static;display:block!important;overflow:visible;padding:0;background:#fff}.sheet{border-width:3px}}
+.snow{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}.snow span{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #0ea5e9,0 0 7px #7dd3fc;animation-name:fall;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(360deg)}}
+.sheet{animation:pop .55s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media print{.snow{display:none!important}}
+.mod{position:fixed;inset:0;background:rgba(10,20,40,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.mod.on{display:flex}
+.book{background:var(--card);border-radius:22px;max-width:460px;width:100%;padding:22px;max-height:90vh;overflow:auto;text-align:center}
+.book h3{margin:0;color:var(--blue);font-size:1.5rem}
+.book input{width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px;font:inherit;margin:10px 0;text-align:center}
+.book p{margin:8px 0;font-size:1.1rem}.book p em{color:var(--blue);font-style:normal;font-weight:800}
+</style></head><body>
+<header>
+<div><h1>MY WINTER PLAN! <span>Writing Lab</span></h1><div class="sub">초등 영어 · 빈칸을 하나씩 채워 나의 겨울 계획을 완성해 보세요</div></div>
+<nav class="tabs" id="tabs"></nav>
+<button class="pri" id="bookBtn">📖 나의 계획북 보기 (0/5)</button>
+</header>
+<div class="wrap">
+<div>
+<div class="hint"><span>💡 각 단계를 눌러 표현을 선택해 보세요! (4·5단계는 건너뛰어도 돼요)</span><b class="pill" id="prog">진행: 0/5</b></div>
+<div id="steps"></div>
+</div>
+<aside class="side"><div class="pv">
+<div class="pvh"><div><b>📖 나의 완성된 글 (Preview)</b><br><small>선택한 문장이 실시간으로 채워져요</small></div><span class="pill" id="cnt">완성 문장: 0개</span></div>
+<div class="bar"><div id="bar"></div></div>
+<div class="paper"><small>ELEMENTARY ENGLISH WRITING · LESSON 12</small><h2>MY WINTER PLAN</h2>
+<div class="fx" id="fx0">Winter is coming.</div><div id="lines"></div></div>
+<div class="ctl"><button class="go" id="all">▶ 전체 문장 듣기</button><button id="rs" title="처음부터">↺</button>속도:
+<button class="sp on" data-r=".8">천천히(0.8x)</button><button class="sp" data-r="1">보통(1.0x)</button></div>
+<div class="row2"><button class="ghost" id="reset">처음부터 다시 쓰기</button><button class="pri" id="done" disabled>0개 완성 (계획북 보기) →</button></div>
+<p class="sub" style="text-align:center;margin:8px 0 0">필수 단계(1·2·3단계)를 채우면 멋진 계획북 카드가 완성돼요!</p>
+</div></aside>
+</div>
+<div class="mod" id="mod"><div class="book"><div class="sub">MY WINTER PLAN ⛄</div><h3 id="bt">My Winter Plan</h3>
+<input id="nm" maxlength="20" placeholder="영어 이름을 써 보세요 (예: Minji)"><div id="bl"></div>
+<div class="ctl" style="justify-content:center"><button class="go" id="bp">🔊 듣기</button><button id="bc">닫기</button></div></div></div>
+<div id="bv" class="bv"></div>
+<script>
+(function(){
+var C=["#0ea5e9","#f59e0b","#10b981","#a855f7","#ef4444"];
+var S=[
+{t:"이번 겨울 매일 할 일",pre:"I will ",post:" every day.",ko:"나는 매일 무엇을 할까?",req:1,o:[["study math","수학 공부하기","➕"],["learn English","영어 배우기","🔤"],["read books","책 읽기","📚"],["play badminton","배드민턴 치기","🏸"],["draw pictures","그림 그리기","🎨"],["exercise","운동하기","🏃"]]},
+{t:"이번 겨울 특별한 계획",pre:"I will ",post:".",ko:"캠프나 수업에 참여해 볼까?",req:1,o:[["join a ski camp","스키 캠프 참가하기","⛷️"],["join a science camp","과학 캠프 참가하기","🔬"],["take an art class","미술 수업 듣기","🖌️"],["take a coding class","코딩 수업 듣기","💻"],["join an English camp","영어 캠프 참가하기","🏕️"],["go on a trip","여행 가기","🧳"]]},
+{t:"그리고 또 할 일",pre:"I will ",post:", too.",ko:"또 무엇을 하고 싶니?",req:1,o:[["play math games","수학 게임하기","🎲"],["study science","과학 공부하기","🧪"],["learn Chinese","중국어 배우기","🀄"],["read science books","과학책 읽기","🔭"],["make a video","영상 만들기","🎬"],["play games","게임하기","🎮"]]},
+{t:"마음 표현하기 (기분·느낌)",pre:"It will be ",post:".",ko:"내 계획이 어떨 것 같니? ‘It will be …’ 뒤에 들어갈 말을 골라 보세요",o:[["fun","재미있을 거예요","😄"],["exciting","두근두근 설레고 기대돼요","🎉"],["thrilling","짜릿하고 두근거려요","🎢"],["great","멋질 거예요","🌟"],["wonderful","훌륭할 거예요","💖"],["amazing","놀라울 거예요","✨"],["interesting","흥미로울 거예요","🤩"],["special","특별할 거예요","🎁"],["relaxing","편안할 거예요","🛋️"],["a lot of fun","아주 재미있을 거예요","😆"],["a happy winter","행복한 겨울이 될 거예요","😊"],["a special winter","특별한 겨울이 될 거예요","⛄"]]},
+{t:"친구에게 함께하자고 말하기",pre:"Let’s ",post:" together.",ko:"친구와 함께 무엇을 하고 싶니?",o:[["play games","게임하기","🎮"],["read books","책 읽기","📚"],["go on a trip","여행 가기","🧳"],["make a video","영상 만들기","🎬"],["draw pictures","그림 그리기","🎨"],["study English","영어 공부하기","📝"]]}
+];
+var st=[null,null,null,null,null],open=0,rate=.8,q="",ai={},aiMsg="",samp=null,busy=false;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sent(i){var s=S[i],v=st[i];if(v&&v[0]==="=")return v.slice(1);return s.pre+(v||"____")+s.post}
+var voice=null;function pick(){if(!window.speechSynthesis)return;var v=speechSynthesis.getVoices();voice=v.filter(function(x){return/^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return/^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t){if(!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+function full(){var a=["Winter is coming."];for(var i=0;i<5;i++)if(st[i])a.push(sent(i));if(!st[3])a.push("It will be fun.");return a}
+function count(){return st.filter(Boolean).length}
+function ready(){return st[0]&&st[1]&&st[2]}
+function render(){
+ $("tabs").innerHTML=S.map(function(_,i){return'<button data-t="'+i+'" class="'+(i===open?"on":"")+'">STEP '+(i+1)+'</button>'}).join("");
+ $("steps").innerHTML=S.map(function(s,i){
+  var sel=st[i],h='<div class="step'+(i===open?" open":"")+'" style="--c:'+C[i]+'"><button class="sh" data-h="'+i+'"><span class="num">'+(i+1)+'</span><span style="flex:1"><small>STEP '+(i+1)+'</small> <b>'+s.t+'</b>'+(s.req?"":'<span class="tag">선택</span>')+'<br><span class="pat">'+(sel&&sel[0]==="="?'<span class="val">'+esc(sel.slice(1))+'</span>':esc(s.pre)+(sel?'<span class="val">'+esc(sel)+'</span>':"______")+esc(s.post))+'</span><br><small>'+s.ko+'</small></span><span>'+(i===open?"⌃":"⌄")+'</span></button>';
+  if(i===open){
+   h+='<div class="sb"><div class="srow"><input class="search" id="q" placeholder="🔍 한글로 검색해 보세요 (예: 스케이트, 눈사람, 요리)" value="'+esc(q)+'"></div><p class="aim" id="am">'+esc(hintMsg())+'</p><div class="opts" id="op">'+
+   optHtml(open)+
+   '</div><div class="cus"><input id="cu" maxlength="40" placeholder="✏️ 직접 영어로 쓰기"><button id="ca">추가</button></div><p class="warn" id="wn"></p>'+
+   '<div class="foot"><span>표현을 클릭해 보세요.</span><button class="nx" id="nx">'+(i<4?(s.req||st[i]?"다음 단계로 이동 →":"건너뛰기 →"):"완성하기 ✔")+'</button></div></div>';
+  }
+  return h+'</div>'}).join("");
+ $("lines").innerHTML=S.map(function(s,i){var d=st[i];return'<div class="ln'+(d?" done":"")+'" data-l="'+i+'" style="--c:'+C[i]+'"><i>'+(i+1)+'</i><div>'+(d?(d[0]==="="?'<em>'+esc(d.slice(1))+'</em>':esc(s.pre)+'<em>'+esc(d)+'</em>'+esc(s.post)):i===3?'<span style="color:var(--mut)">It will be fun.</span><small>기본 문장이에요 (바꿔 볼 수 있어요)</small>':esc(s.pre)+"_____"+esc(s.post)+'<small>👉 '+(i+1)+'단계: '+(s.req?"표현을 선택해 보세요!":"선택하거나 건너뛸 수 있어요!")+'</small>')+'</div></div>'}).join("");
+ var n=count();$("prog").textContent="진행: "+n+"/5";$("cnt").textContent="완성 문장: "+n+"개";$("bar").style.width=n*20+"%";
+ $("bookBtn").textContent="📖 나의 계획북 보기 ("+n+"/5)";
+ var d=$("done");d.disabled=!ready();d.textContent="✅ 나의 글 완성하기 ("+n+"개) →";
+}
+function setVal(v){st[open]=v;q="";aiMsg="";say(v[0]==="="?v.slice(1):v);render()}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-t],[data-h],[data-v],[data-l],[data-r]");
+ if(e.target.id==="nx"){if(open<4){open++;q=""}else if(ready())show();render();return}
+ if(e.target.id==="ca"){var inp=$("cu"),v=inp.value.trim();if(/[^\x00-\x7F]/.test(v)){$("wn").textContent="영어로 써 주세요. 온라인 사전으로 표현을 검색해 봐요.";return}if(v)setVal(v);return}
+ if(!t)return;
+ if(t.dataset.t!==undefined){open=+t.dataset.t;q="";render()}
+ else if(t.dataset.h!==undefined){open=(open===+t.dataset.h)?-1:+t.dataset.h;q="";render()}
+ else if(t.dataset.v!==undefined)setVal(t.dataset.v);
+ else if(t.dataset.l!==undefined){var i=+t.dataset.l;if(st[i]||i===3)say(i===3&&!st[3]?"It will be fun.":sent(i));else{open=i;q="";render()}}
+ else if(t.dataset.r!==undefined){rate=+t.dataset.r;document.querySelectorAll(".sp").forEach(function(b){b.classList.toggle("on",b.dataset.r===t.dataset.r)})}
+});
+document.addEventListener("input",function(e){if(e.target.id==="q"){q=e.target.value;$("op").innerHTML=optHtml(open);$("am").textContent=hintMsg()}});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="cu")$("ca").click()});
+var V=[["go ice skating","스케이트 타기","⛸️","스케이트 아이스 빙상 얼음"],["go skiing","스키 타기","🎿","스키 스키장 눈"],["go snowboarding","스노보드 타기","🏂","스노보드 보드 눈"],["go sledding","눈썰매 타기","🛷","썰매 눈썰매 눈"],["make a snowman","눈사람 만들기","⛄","눈사람 눈"],["have a snowball fight","눈싸움하기","❄️","눈싸움 눈덩이 눈"],["go on a trip","여행 가기","🧳","여행 놀러 관광"],["visit my grandparents","조부모님 댁에 가기","👵","할머니 할아버지 외가 친가 조부모 방문"],["visit my relatives","친척 방문하기","👨‍👩‍👧","친척 사촌 이모 삼촌 고모"],["go to a hot spring","온천 가기","♨️","온천 찜질방 사우나 목욕"],["go swimming","수영하기","🏊","수영 물놀이 수영장"],["play soccer","축구하기","⚽","축구 공"],["play basketball","농구하기","🏀","농구"],["play table tennis","탁구 치기","🏓","탁구"],["play tennis","테니스 치기","🎾","테니스"],["play baseball","야구하기","⚾","야구"],["play the piano","피아노 치기","🎹","피아노 연주 악기"],["play the guitar","기타 치기","🎸","기타 악기"],["play computer games","컴퓨터 게임하기","🎮","게임 컴퓨터 오락"],["play board games","보드게임하기","🎲","보드게임 보드 윷놀이"],["ride a bike","자전거 타기","🚲","자전거"],["ride a skateboard","스케이트보드 타기","🛹","스케이트보드 보드"],["jump rope","줄넘기하기","🪢","줄넘기 줄"],["do taekwondo","태권도 하기","🥋","태권도 무술"],["do yoga","요가 하기","🧘","요가 스트레칭"],["go hiking","등산하기","🥾","등산 산 하이킹"],["take a walk","산책하기","🚶","산책 걷기"],["run","달리기","🏃","달리기 조깅 뛰기"],["cook","요리하기","🍳","요리 음식 쿠킹"],["bake cookies","쿠키 굽기","🍪","쿠키 베이킹 과자 빵"],["make pizza","피자 만들기","🍕","피자 요리"],["make kimchi","김치 만들기","🥬","김치 김장 요리"],["make dumplings","만두 만들기","🥟","만두 요리"],["eat tteokguk","떡국 먹기","🍲","떡국 설날 음식"],["eat tangerines","귤 먹기","🍊","귤 과일 먹기"],["drink hot chocolate","핫초코 마시기","☕","핫초코 코코아 마시기"],["watch movies","영화 보기","🎬","영화 영화관"],["watch YouTube videos","유튜브 영상 보기","▶️","유튜브 영상 동영상"],["take pictures","사진 찍기","📷","사진 카메라 찍기"],["paint pictures","물감으로 그림 그리기","🖌️","물감 페인트 색칠"],["make crafts","만들기 하기","✂️","만들기 공예 공작"],["do origami","종이접기 하기","🦢","종이접기 접기"],["read comic books","만화책 읽기","📖","만화책 만화 웹툰"],["write a diary","일기 쓰기","📔","일기 다이어리"],["write a story","이야기 쓰기","✍️","이야기 소설 글쓰기"],["study English","영어 공부하기","📝","영어 공부"],["study Korean","국어 공부하기","📖","국어 한글 공부"],["learn Japanese","일본어 배우기","🇯🇵","일본어 일본 배우기"],["learn to swim","수영 배우기","🏊","수영 배우기"],["take a piano lesson","피아노 수업 듣기","🎹","피아노 수업 학원 레슨"],["make new computer games","새 컴퓨터 게임 만들기","🕹️","게임 만들기 코딩 프로그램"],["go to the library","도서관 가기","🏛️","도서관 책 빌리기"],["go to the museum","박물관 가기","🏺","박물관 전시 과학관"],["go to the zoo","동물원 가기","🦁","동물원 동물"],["go to an amusement park","놀이공원 가기","🎡","놀이공원 놀이동산 롯데월드 에버랜드"],["go shopping","쇼핑하기","🛍️","쇼핑 쇼핑몰 장보기 시장"],["sing songs","노래 부르기","🎵","노래 가수 부르기 합창"],["dance","춤추기","💃","춤 댄스 케이팝"],["help my parents","부모님 돕기","🤝","부모님 엄마 아빠 돕기 도와 집안일"],["clean my room","내 방 청소하기","🧹","청소 방 정리"],["wake up early","일찍 일어나기","⏰","일찍 일어나 기상 아침"],["go to bed early","일찍 자기","🛌","일찍 자기 잠 취침"],["meet my friends","친구 만나기","🧑‍🤝‍🧑","친구 만나 놀기"],["have a sleepover","친구 집에서 자고 오기","🏠","파자마 자고 오기 친구 집"],["take care of my pet","반려동물 돌보기","🐶","강아지 고양이 반려 동물 키우기"],["grow plants","식물 키우기","🌱","식물 화분 키우기"]];
+var ADJ=[["interesting","흥미로운","🤩","재미 흥미"],["special","특별한","🎁","특별"],["a great time","즐거운 시간이 될 거예요","🎈","즐거운 기쁜 기쁨 시간"],["cool","멋진","😎","멋진 쿨 멋있"],["relaxing","편안한","🛋️","편안 쉬는 휴식 느긋"],["beautiful","아름다운","🌈","아름다운 예쁜"],["warm","따뜻한","🔥","따뜻 포근"],["amazing","놀라운","✨","놀라운 대단"],["useful","유익한","💡","유익 도움 쓸모"]];
+var FEEL=[["=I’m so happy.","정말 행복해요","😆","행복 기쁜 기뻐 기쁨"],["=I’m glad.","기뻐요","😄","기뻐 기쁨 기쁘"],["=I’m thrilled.","짜릿하고 설레요","🎢","짜릿 설레 스릴 설렘"],["=I’m a little scared.","조금 무서워요","😨","무서 걱정 떨려 두려"],["=I’m ready.","준비됐어요","💪","준비 각오 다짐"],["=I’m going to do my best.","최선을 다할 거예요","🔥","최선 열심히 노력 다짐"],["=I’m proud.","뿌듯해요","🥰","뿌듯 자랑 보람"],["thrilling","짜릿한","🎢","짜릿 스릴"]];
+var STOP=["하기","하고","싶어","싶어요","할래","가기","타기","하는","것"];
+function norm(s){return String(s).toLowerCase().replace(/\s+/g," ").trim()}
+function cards(i){
+ var s=S[i],t=norm(q),base=s.o.filter(function(o){return!t||norm(o[0]+" "+o[1]).indexOf(t)>=0});
+ if(!t)return base;
+ var D=i===3?ADJ:V,have={};
+ s.o.forEach(function(o){have[o[0]]=1});
+ var toks=t.split(" ").filter(function(k){return k.length>=2&&STOP.indexOf(k)<0});
+ var m=D.filter(function(d){if(have[d[0]])return false;var h=norm(d[0]+" "+d[1]+" "+d[3]);return h.indexOf(t)>=0||toks.some(function(k){return h.indexOf(k)>=0})}).slice(0,12);
+ return base.concat(m.map(function(d){return[d[0],d[1],d[2]]}));
+}
+function optHtml(i){var sel=st[i];return cards(i).map(function(o){return'<button class="opt'+(sel===o[0]?" sel":"")+'" data-v="'+esc(o[0])+'"><span class="e">'+o[2]+'</span><b>'+esc(o[0][0]==="="?o[0].slice(1):o[0])+'</b><i>'+o[1]+'</i></button>'}).join("")}
+function hintMsg(){if(!norm(q))return"예: 스케이트, 눈사람, 요리, 여행 · 영어로 써도 돼요";return cards(open).length?"카드를 눌러 선택해 보세요.":"찾지 못했어요. 다른 말로 써 보거나, 온라인 사전으로 찾아 아래 ‘직접 영어로 쓰기’에 써 봐요."}
+function gen(){
+ var text=(q||"").trim();
+ if(!text){aiMsg="만들고 싶은 표현을 한글로 써 보세요. (예: 스케이트 타기)";render();return}
+ if(!samp){aiMsg="이 화면에서는 AI 번역을 쓸 수 없어요. 아래 ‘직접 영어로 쓰기’를 이용해 주세요.";render();return}
+ if(busy)return;busy=true;aiMsg="✨ 영어 표현을 만드는 중...";render();
+ var s=S[open],k=open;
+ var p="You help Korean elementary school English learners. Sentence frame: \""+s.pre+"___"+s.post+"\". The student wants to say (Korean or English): \""+text.replace(/"/g,"'")+"\". Return ONLY a JSON array of up to 3 objects like {\"en\":\"...\",\"ko\":\"...\",\"emoji\":\"...\"}. en = the short phrase that fills the blank so the whole sentence is correct and natural (simple words a grade 5 student knows; do not repeat words already in the frame). ko = short Korean meaning. emoji = one emoji. If the request is not appropriate for children, return [].";
+ samp.json(p).then(function(r){
+  var a=Array.isArray(r)?r:[];
+  ai[k]=a.filter(function(x){return x&&typeof x.en==="string"&&/^[\x20-\x7E]{2,40}$/.test(x.en)}).slice(0,3).map(function(x){return[x.en.trim(),String(x.ko||"").slice(0,30),String(x.emoji||"✨").slice(0,4)]});
+  aiMsg=ai[k].length?"✨ 표현을 만들었어요! 카드를 눌러 선택해 보세요.":"표현을 만들지 못했어요. 다른 말로 써 볼까요?";
+ }).catch(function(e){aiMsg=(e&&e.code==="rate_limited")?"잠시 후 다시 눌러 주세요.":"AI 번역을 쓸 수 없었어요. 직접 영어로 쓰기를 이용해 주세요."}).then(function(){busy=false;render()});
+}
+$("fx0").onclick=function(){say("Winter is coming.")};
+$("all").onclick=function(){say(full().join(" "))};
+var KO={},EM={},bvLines=[],nameV="";
+S.forEach(function(s){s.o.forEach(function(o){KO[o[0]]=o[1];EM[o[0]]=o[2]})});
+V.concat(ADJ).forEach(function(o){if(!KO[o[0]]){KO[o[0]]=o[1];EM[o[0]]=o[2]}});
+function eul(w){var c=w.charCodeAt(w.length-1);return(c>=44032&&c<=55203&&(c-44032)%28)?"을":"를"}
+function kk(i){var w=KO[st[i]];if(!w)return"";
+ if(i===0)return"나는 매일 "+w+eul(w)+" 할 거야.";
+ if(i===1)return"나는 "+w+eul(w)+" 할 거야.";
+ if(i===2)return"나는 "+w+"도 할 거야.";
+ if(i===3)return"그건 "+w+".";
+ return"우리 함께 "+w+eul(w)+" 하자."}
+function lines(){var L=[{en:"Winter is coming.",ko:"겨울이 오고 있어요."}];
+ for(var i=0;i<5;i++){if(i===3&&!st[3]){L.push({en:"It will be fun.",ko:"그건 재미있을 거예요."});continue}if(st[i])L.push({en:sent(i),ko:kk(i)})}return L}
+function bvTitle(){var n=nameV.trim();$("bvt").textContent=n?n.toUpperCase()+"’S WINTER BOOK":"MY WINTER BOOK"}
+function openBook(){
+ var L=lines();bvLines=L;
+ var key=st[1]||st[0]||st[2]||"",em=EM[key]||"⛄";
+ var h='<div class="bvin"><div class="bvtop noprint"><button class="g2" id="bvback">← 문장 수정하러 가기</button><span><button class="g2" id="bvcopy">📋 글 복사</button> <button class="pri" id="bvprint">🖨️ A4 인쇄</button></span></div>'+
+ '<div class="sheet"><span class="chipb">🏅 ENGLISH PORTFOLIO · MY WINTER PLAN ✨</span><h2 id="bvt">MY WINTER BOOK</h2><p class="bsub">What will you do this winter?</p>'+
+ 
+ L.map(function(l,i){return'<div class="bl"><span class="no">'+(i+1)+'</span><div class="t"><div class="en">'+esc(l.en)+'</div>'+(l.ko?'<div class="kk">'+esc(l.ko)+'</div>':"")+'</div><button class="spk noprint" data-sp="'+i+'" aria-label="듣기">🔊</button></div>'}).join("")+
+ '<div class="note">✏️ 공책에 내가 만든 문장을 쓰고 선생님께 검사 받고 Stamp를 받아요!</div>'+
+ '<div class="ctl noprint"><button class="go" id="bvall">▶ 전체 글 원어민 발음으로 듣기</button>읽기 속도: <button class="sp'+(rate===.8?" on":"")+'" data-r=".8">천천히 (0.8x)</button><button class="sp'+(rate===1?" on":"")+'" data-r="1">보통 (1.0x)</button></div>'+
+ '<div class="bfoot noprint"><button id="bvedit">✏️ 표현 수정하기</button><button id="bvnew">↺ 새로운 계획으로 다시 쓰기</button></div></div></div>';
+ $("bv").innerHTML=h;bvTitle();$("bv").classList.add("on");$("bv").scrollTop=0;snow()}
+function snow(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var old=document.getElementById("snow");if(old)old.remove();
+ var d=document.createElement("div");d.id="snow";d.className="snow";
+ var ch=["❄","❅","❆","•"];
+ for(var i=0;i<60;i++){var s=document.createElement("span");s.textContent=ch[i%4];
+  s.style.cssText="left:"+(Math.random()*100)+"%;font-size:"+(12+Math.random()*20)+"px;animation-duration:"+(3+Math.random()*3)+"s;animation-delay:"+(Math.random()*2.5)+"s;--dx:"+(Math.random()*160-80)+"px;opacity:"+(.6+Math.random()*.4);
+  d.appendChild(s)}
+ document.body.appendChild(d);
+ setTimeout(function(){d.remove()},7000);
+}
+function copyTxt(b){var t=bvLines.map(function(l){return l.en}).join("\n");
+ var done=function(){b.textContent="✅ 복사됨";setTimeout(function(){b.textContent="📋 글 복사"},1500)};
+ function fb(){try{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);done()}catch(y){}}
+ try{navigator.clipboard.writeText(t).then(done,fb)}catch(x){fb()}}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("#bv button");if(!b)return;
+ if(b.dataset.sp!==undefined){say(bvLines[+b.dataset.sp].en);return}
+ var id=b.id;
+ if(id==="bvback"||id==="bvedit")$("bv").classList.remove("on");
+ else if(id==="bvnew"){reset();$("bv").classList.remove("on")}
+ else if(id==="bvall")say(bvLines.map(function(l){return l.en}).join(" "));
+ else if(id==="bvcopy")copyTxt(b);
+ else if(id==="bvprint"){try{window.print()}catch(x){}}
+});
+document.addEventListener("input",function(e){if(e.target.id==="bn"){nameV=e.target.value;bvTitle()}});
+function reset(){st=[null,null,null,null,null];open=0;q="";render()}
+$("rs").onclick=reset;$("reset").onclick=reset;
+function show(){
+ var n=($("nm").value||"").trim();$("bt").textContent=n?n+"’s Winter Plan":"My Winter Plan";
+ openBook()}
+$("bookBtn").onclick=show;$("done").onclick=show;$("bc").onclick=function(){$("mod").classList.remove("on")};
+$("bp").onclick=function(){say(full().join(" "))};
+$("nm").oninput=function(){var n=this.value.trim();$("bt").textContent=n?n+"’s Winter Plan":"My Winter Plan"};
+render();
+})();
+</script></body></html>
